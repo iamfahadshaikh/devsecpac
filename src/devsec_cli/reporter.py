@@ -3,6 +3,8 @@
 from pathlib import Path
 from typing import List
 import json
+import os
+import sys
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
@@ -11,7 +13,13 @@ from .contracts import ToolResult, StatusEnum, FindingDetail
 
 class Reporter:
     def __init__(self, console: Console = None):
-        self.console = console or Console()
+        if console is not None:
+            self.console = console
+        elif not sys.stdout.isatty() or os.environ.get("CI") or os.environ.get("TF_BUILD"):
+            # In CI/Docker non-TTY environments, Rich defaults to 80 cols which crushes Summary columns.
+            self.console = Console(width=140)
+        else:
+            self.console = Console()
 
     def print_terminal_table(self, results: List[ToolResult]):
         """Prints a refined, responsive terminal table of active scanner results.
