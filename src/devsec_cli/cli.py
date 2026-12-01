@@ -31,7 +31,7 @@ from .scanners.schemathesis import SchemathesisScanner
 from .scanners.cosign import CosignAttestationEngine
 
 
-console = Console()
+console = Console(width=140) if (not sys.stdout.isatty() or os.environ.get("CI") or os.environ.get("TF_BUILD")) else Console()
 
 
 def build_scanners():
