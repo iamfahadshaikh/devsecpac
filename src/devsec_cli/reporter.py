@@ -72,26 +72,26 @@ class Reporter:
                 )
         else:
             # Full layout for normal / wide terminals (>= 105 cols)
-            table.add_column("Scanner / Tool", style="bold white", min_width=16, no_wrap=True)
-            table.add_column("Category", style="magenta", min_width=14, no_wrap=True)
+            table.add_column("Scanner", style="bold white", min_width=18, no_wrap=True)
+            table.add_column("Category", style="magenta", width=18)
             table.add_column("Status", justify="center", width=8, no_wrap=True)
-            table.add_column("Crit", justify="right", style="bold red", width=5, no_wrap=True)
-            table.add_column("High", justify="right", style="red", width=5, no_wrap=True)
-            table.add_column("Med", justify="right", style="yellow", width=5, no_wrap=True)
-            table.add_column("Low", justify="right", style="blue", width=5, no_wrap=True)
-            table.add_column("Time", justify="right", style="dim", width=8, no_wrap=True)
-            table.add_column("Summary", style="dim white", ratio=1)
+            table.add_column("Findings (C/H/M/L)", justify="center", width=18, no_wrap=True)
+            table.add_column("Time", justify="right", style="dim", width=7, no_wrap=True)
+            table.add_column("Summary", style="dim white", min_width=35, ratio=1)
 
             for r in active_results:
                 styled_status = status_styles.get(r.status, r.status.value)
+                crit_s = f"[bold red]{r.findings.critical}[/bold red]" if r.findings.critical else "0"
+                high_s = f"[red]{r.findings.high}[/red]" if r.findings.high else "0"
+                med_s = f"[yellow]{r.findings.medium}[/yellow]" if r.findings.medium else "0"
+                low_s = f"[blue]{r.findings.low}[/blue]" if r.findings.low else "0"
+                findings_str = f"{crit_s}/{high_s}/{med_s}/{low_s}"
+
                 table.add_row(
                     r.tool_name,
                     r.category,
                     styled_status,
-                    str(r.findings.critical),
-                    str(r.findings.high),
-                    str(r.findings.medium),
-                    str(r.findings.low),
+                    findings_str,
                     f"{r.duration_seconds}s",
                     r.summary
                 )
