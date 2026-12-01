@@ -135,7 +135,7 @@ class Reporter:
             title=summary_title,
             show_lines=True,
             header_style="bold yellow",
-            expand=True if is_compact else False
+            expand=True
         )
 
         sev_styles = {
@@ -164,11 +164,11 @@ class Reporter:
                 )
         else:
             # Full view for normal / wide terminals
-            table.add_column("Severity", justify="center", no_wrap=True)
-            table.add_column("Scanner", style="cyan", no_wrap=True)
-            table.add_column("Location (File:Line)", style="bold white")
-            table.add_column("Rule / CVE", style="bold magenta", no_wrap=True)
-            table.add_column("Description", style="dim white")
+            table.add_column("Severity", justify="center", width=8, no_wrap=True)
+            table.add_column("Scanner", style="cyan", width=14, no_wrap=True)
+            table.add_column("Location (File:Line)", style="bold white", ratio=2)
+            table.add_column("Rule / CVE", style="bold magenta", ratio=2)
+            table.add_column("Description", style="dim white", ratio=3)
 
             # Show in priority order: CRITICAL -> HIGH -> MEDIUM -> LOW
             for item in (crit_items + high_items + med_items + low_items):
